@@ -68,7 +68,7 @@ class PatchByte(nn.Module):
         self.ln = nn.LayerNorm(dl)
         self.head = nn.Linear(dl, 256, bias=False)
 
-    def forward(self, y):
+    def forward(self, y, hidden=False):
         B, T = y.shape
         P, K = self.P, T // self.P
         patches = y.view(B, K, P)
@@ -84,7 +84,9 @@ class PatchByte(nn.Module):
         x = self.lemb(prev).view(B * K, P, -1) + self.lpos(torch.arange(P, device=y.device)) + cond
         for b in self.lblocks:
             x = b(x)
-        return self.head(self.ln(x)).view(B, T, 256)
+        h = self.ln(x)
+        out = self.head(h).view(B, T, 256)
+        return (out, h.view(B, T, -1)) if hidden else out
 
 
 def nparams(m):

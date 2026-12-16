@@ -52,7 +52,16 @@ conf = G.max(1)
 half = len(y) // 2
 fit, test = slice(0, half), slice(half, None)
 # bytes covered by the test half (BPE units cover a variable number of bytes)
-test_bytes = n_bytes * (len(y) - half) / len(y) if V != 256 else len(y) - half
+if V == 256:
+    test_bytes = len(y) - half
+else:
+    import glob
+    tb = glob.glob(args.run.rsplit("_s", 1)[0] + "_s*_tokbytes.npy")  # same tokenizer for every seed
+    if tb:
+        test_bytes = int(np.load(tb[0])[half:].sum())
+    else:
+        test_bytes = n_bytes * (len(y) - half) / len(y)
+        print("warning: no token byte lengths; using an average", file=sys.stderr)
 bits = lambda p, s: -np.log2(np.clip(p[s], 1e-12, 1)).sum()
 
 bins = np.minimum((conf * 10).astype(int), 9)
@@ -76,5 +85,16 @@ for tau in (0.9, 0.95, 0.99):
     skip = conf > tau
     p_skip = np.where(skip, pg, mix)
     res[f"skip@{tau}"] = dict(fraction_skipped=float(skip[test].mean()), bpb=bits(p_skip, test) / test_bytes)
+# fully online blend over the WHOLE validation set, nothing fitted in advance: one blend weight per
+# memory-confidence bin, learned by online gradient steps on log-loss AFTER each symbol is scored
+def online_blend(pn, pg, bins, lr=0.02):
+    lam = np.full(10, 0.5); out = np.empty_like(pn)
+    for t in range(len(pn)):
+        b = bins[t]; m = (1 - lam[b]) * pn[t] + lam[b] * pg[t]; out[t] = m
+        lam[b] = min(0.999, max(0.001, lam[b] + lr * (pg[t] - pn[t]) / max(m, 1e-12)))
+    return out
+full_bytes = n_bytes
+res["full_val_neural_bpb"] = bits(pn, slice(None)) / full_bytes
+res["full_val_online_blend_bpb"] = bits(online_blend(pn, pg, bins), slice(None)) / full_bytes
 print(json.dumps(res, indent=1))
 json.dump(res, open(args.run + "_mix.json", "w"), indent=1)

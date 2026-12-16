@@ -1,0 +1,35 @@
+{
+ "run": "bytemem_d128_L2_s0",
+ "order": 6,
+ "neural_bpb": 2.2494251165886787,
+ "memory_only_bpb": 2.292619970742379,
+ "mix_fixed_bpb": 2.2487638453363576,
+ "mix_fixed_lambda": 0.025,
+ "mix_gated_bpb": 2.2491111832047608,
+ "gate_lambdas": [
+  0.0,
+  0.0,
+  0.0,
+  0.025,
+  0.025,
+  0.0,
+  0.0,
+  0.025,
+  0.0,
+  0.025
+ ],
+ "skip@0.9": {
+  "fraction_skipped": 0.2981889904966828,
+  "bpb": 2.26026218550717
+ },
+ "skip@0.95": {
+  "fraction_skipped": 0.24075667921821767,
+  "bpb": 2.2571434907639882
+ },
+ "skip@0.99": {
+  "fraction_skipped": 0.17385691231845077,
+  "bpb": 2.253568366311365
+ },
+ "full_val_neural_bpb": 2.2340249792478266,
+ "full_val_online_blend_bpb": 2.2346060356465465
+}
