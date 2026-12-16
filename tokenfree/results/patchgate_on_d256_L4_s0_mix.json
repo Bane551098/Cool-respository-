@@ -1,0 +1,35 @@
+{
+ "run": "patchgate_on_d256_L4_s0",
+ "order": 6,
+ "neural_bpb": 1.9755847251742729,
+ "memory_only_bpb": 2.292619970742379,
+ "mix_fixed_bpb": 1.9724226703372578,
+ "mix_fixed_lambda": 0.1,
+ "mix_gated_bpb": 1.9708246858421763,
+ "gate_lambdas": [
+  0.125,
+  0.2,
+  0.075,
+  0.1,
+  0.125,
+  0.05,
+  0.05,
+  0.05,
+  0.075,
+  0.35
+ ],
+ "skip@0.9": {
+  "fraction_skipped": 0.2981889904966828,
+  "bpb": 2.015234386942617
+ },
+ "skip@0.95": {
+  "fraction_skipped": 0.24075667921821767,
+  "bpb": 2.002358226370306
+ },
+ "skip@0.99": {
+  "fraction_skipped": 0.17385691231845077,
+  "bpb": 1.9859343157797973
+ },
+ "full_val_neural_bpb": 1.9623606176493622,
+ "full_val_online_blend_bpb": 1.959393884637323
+}

@@ -31,3 +31,10 @@ Progress is saved in your browser's local storage.
 | Word Suffixes | たち, ら, 人, 語, 屋, 的, 中, 者, 化, 方 |
 
 To add words, edit the `GROUPS` array near the top of the `<script>` in `index.html`.
+
+---
+
+## Also in this repo: `tokenfree/`
+
+A small tokenizer-free language model experiment (byte-level model + free self-updating memory), with code,
+results and an honest write-up. See [`tokenfree/README.md`](tokenfree/README.md).
